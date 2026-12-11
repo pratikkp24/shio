@@ -196,10 +196,11 @@ Writing one: [AUTHORING.md](AUTHORING.md). On a real model (qwen3:8b): [LIVE.md]
 
 ## Not in the 100
 
-These 8 also run and pass; they were left out of the curated set.
+These 9 also run and pass; they were left out of the curated set.
 
 | Program | Why |
 |---|---|
+| [nuban_transfer](nuban_transfer.shio) | New contribution, not yet placed in the curated 100; the maintainer decides whether it replaces one. |
 | [x_demand_to_order](x_demand_to_order.shio) | Needs an invented mapping between two base files' SKUs to work. |
 | [x_global_listing](x_global_listing.shio) | Overlaps x_global_launch (the same price across languages) and x_price_and_promo (the minimum advertised price floor). |
 | [x_hire_onboarding](x_hire_onboarding.shio) | Superseded by x_hire_verified; kept as the short reference workflow in AUTHORING.md. |
