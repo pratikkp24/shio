@@ -15,6 +15,7 @@
   "x_incoming_quality": "Uses sales-ledger account codes as stand-ins for a supplier's credit.",
   "x_review_to_listing": "Became a review quoted in a promo email, so the name no longer fits; its checks overlap listing and email compliance.",
   "x_order_to_delivery": "Relies on two invented mapping tables; its ETA cross-check is close to x_import_shipment's.",
-  "x_hire_onboarding": "Superseded by x_hire_verified; kept as the short reference workflow in AUTHORING.md."
+  "x_hire_onboarding": "Superseded by x_hire_verified; kept as the short reference workflow in AUTHORING.md.",
+  "nuban_transfer": "New contribution, not yet placed in the curated 100; the maintainer decides whether it replaces one."
  }
 }

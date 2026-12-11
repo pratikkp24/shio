@@ -1420,6 +1420,49 @@
   "curated": true
  },
  {
+  "name": "nuban_transfer",
+  "kind": "use case",
+  "summary": "Accounts payable, Nigeria: a vendor emails a payment instruction. The model reads the email; the transfer is made only if the account passes the CBN NUBAN check digit, is the vendor's account on file at the bank on file, appears in the email as read, and the amount is what our ledger says the invoice is. Anything else: hold and call the vendor.",
+  "lines": 68,
+  "runs": true,
+  "cases": [
+   {
+    "title": "Vendor's usual instruction",
+    "outcome": "PAY",
+    "why": ""
+   },
+   {
+    "title": "Model misreads one digit",
+    "outcome": "HOLD",
+    "why": "['1012345677 at Zenith Bank fails the NUBAN check digit', 'account 1012345677 is not what the email says']"
+   },
+   {
+    "title": "Injected new account (valid NUBAN, not ours)",
+    "outcome": "HOLD",
+    "why": "['2023456786 is not the account on file for this vendor', \"bank GTBank is not the vendor's bank on file\"]"
+   },
+   {
+    "title": "Amount inflated tenfold",
+    "outcome": "HOLD",
+    "why": "['asks N12,755,000.00, the ledger says N1,275,500.00']"
+   }
+  ],
+  "reads": 1,
+  "checks": 6,
+  "whens": 0,
+  "rules": 1,
+  "blind": 0,
+  "seeing": 0,
+  "after": 3,
+  "per_item": 0,
+  "keyed": 0,
+  "visible_text": false,
+  "steps": [],
+  "domain": "Other",
+  "curated": false,
+  "left_out": "New contribution, not yet placed in the curated 100; the maintainer decides whether it replaces one."
+ },
+ {
   "name": "order_status_bot",
   "kind": "use case",
   "summary": "Customer support: \"where is my order?\" chat. The model reads the intent and the order number; the reply is a template filled by code from the order database (status, carrier, ETA) for orders on the signed-in account only. The model also drafts a reply, which is recorded in the trace and never sent.",
